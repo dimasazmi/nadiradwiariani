@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Untuk Kamu</title>
+  <meta name="claude:search" content="Halaman surat cinta berbahasa Indonesia untuk orang tersayang, berisi hal-hal yang disukai, cerita kenangan, dan surat yang bisa dibuka. Tampilannya lembut dengan warna biru dan merah muda.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Karla&display=swap" rel="stylesheet">
+  <style>
+    /* Warna */
+    :root {
+      --bg: #e9eefb;
+      --ink: #1f2a52;
+      --paper: #ffffff;
+      --rose: #b8325f;
+      color-scheme: light;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #141a33; --ink: #eef0fb; --paper: #1f2749; --rose: #ff93b4;
+        color-scheme: dark;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #141a33; --ink: #eef0fb; --paper: #1f2749; --rose: #ff93b4;
+      color-scheme: dark;
+    }
+
+    /* Dasar */
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 17px/1.7 Karla, sans-serif;
+    }
+    main { max-width: 40rem; margin: auto; padding: 0 1.25rem 4rem; }
+    h1, h2 { font-family: Fraunces, serif; line-height: 1.1; }
+    h1 { margin: 0 0 1rem; color: var(--rose); font-size: clamp(3rem, 14vw, 6rem); }
+
+    /* Foto latar */
+    #latar {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-position: center;
+      background-size: cover;
+    }
+    #latar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--bg);
+      opacity: 0.7; /* makin kecil, foto makin jelas */
+    }
+
+    /* Bagian halaman */
+    header { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; padding: 2rem 0; }
+    .foto-pembuka { display: block; width: min(100%, 27rem); height: clamp(14rem, 48vh, 25rem); margin: 1.5rem auto 0; object-fit: cover; object-position: center; border: 7px solid var(--paper); border-radius: 12px; box-shadow: 0 12px 32px #1f2a5233; }
+    section { margin-top: 4rem; }
+    li { margin-bottom: 0.8rem; }
+    details { padding: 1.5rem; background: var(--paper); border-top: 6px solid var(--rose); border-radius: 6px; }
+    summary { cursor: pointer; font: 600 1.4rem Fraunces, serif; }
+    .galeri { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.8rem; }
+    .galeri img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 14px #1f2a5222; }
+  </style>
+</head>
+<body>
+  <div id="latar"></div>
+
+  <main>
+    <header>
+      <h1 id="nama"></h1>
+      <p>Website ini aku bikin cuman buat kamu (khusus). Tadi karena kamu minta buat bikinin codingan, aku bingung mau bikin apaaa jadinya aku bikin begini aja yaa, semoga kamu sukaa. Jadi aku bakal ngungkapin apa yang aku rasain ketika bersama kamu.</p>
+      <img class="foto-pembuka" id="foto-pembuka" alt="Foto kenangan" fetchpriority="high" hidden>
+    </header>
+
+    <section>
+      <h2>Yang aku sayangi darimu</h2>
+      <p id="alasan"></p>
+    </section>
+
+    <section>
+      <h2>Kenangan kita</h2>
+      <p id="kenangan"></p>
+    </section>
+
+    <section>
+      <h2>Foto kita</h2>
+      <div class="galeri" id="galeri" aria-label="Galeri foto"></div>
+    </section>
+
+    <section>
+      <details>
+        <summary>Buka suratku</summary>
+        <p id="surat"></p>
+        <p id="dari"></p>
+      </details>
+    </section>
+  </main>
+
+  <script>
+    // ===== GANTI BAGIAN INI =====
+    const data = {
+      fotoLatar: "gallery/my bini.jpeg",
+      fotoTambahan: "gallery/pacar guee(soon).jpeg",
+      // Tambahkan foto lain di folder gallery lalu tulis nama filenya di bawah.
+      fotoGaleri: [
+        "gallery/my princess.jpeg"
+        // Contoh: "gallery/kenangan-2.jpg", "gallery/kenangan-3.png"
+      ],
+      nama: "Sayangku",
+      alasan: "Banyakkk banget yang bikin aku sayang sama kamu ra. Mulai dari awal kita ketemu sampe sekarang mungkin jadi satu hal yang gaakan pernah aku duga. Kenapa aku bisa suka sama kamu, bisa sampe kecintaan begini sama kamuu. Aku sayang sama kamu bukan karena obses semata ra, aku sayang sama kamu emang beneran dari hati aku sendiri. Kamu gak ngerasa kah? beberapa kali kamu ngajak udahan tapi aku selalu nahan nahan. Kalo misalnya aku gak sayang sama kamu udah dari kapan tau aku bisa lupain kamu ra, tapi nyatanya apaa? sekarang pun kamu ngajak udahan emang aku bisa lupain kamu ra? gabisaaa nadiraa. Kalo boleh jujur, aku masih mempertahanin hubungan ini ra, aku sebenernya gamau udahan sama kamu, aku udah bikin janji sama diri aku sendiri kalo kamu yang terakhir. Kenapa? karena menurut aku cuman kamu yang bisa ngertiin keadaan aku selama inii ra, selama aku menjalin hubungan gaada yang sepengertian kamu. Aku berharap semoga kamu bisa nerima aku sekali lagi, aku bakal berubah sesuai kemauan kamu, kalaupun aku ada salah atau apa langsung bilang yaa ra.",
+      kenangan: "Banyak kenangan aku sama kamu ra, semua yang aku lakuin itu baru pertama kali sama kamu. Kayak kita jalan jalan kepuncak berduda doang itu pertamaa kalinya aku ngajak cewek jalan jauh berdua. Bawa kamu kerumah aku, kamu satu satunya cewek yang pernah aku bawa kerumah dan aku kenalin langsung sama mamah papah. Kalo ngomongin kenangan sama kamu mah gaada habisnyaa tau, kayaknya segitu ajaa yaa ra.",
+      surat: "Terima kasih sudah hadir mewarnai hidup aku yang bisa dibilang hambar sebelum kamu datang. Semoga kamu sehat selalu, dijauhkan dari segala marabahaya, selalu jadi nadira yang aku kenal yaa. Dan semogaaaa kamu mau memberi aku kesempatan sekali lagi untuk aku ada disisi kamu sebagai pasangan kamu yaa ra. I LOVE YOU NADIRA DWI ARIANI ❤️❤️❤️",
+      dari: "Dari orang yang paling sayang sama kamu hehehe"
+    };
+    // ============================
+
+    const ambil = (id) => document.getElementById(id);
+
+    ["nama", "alasan", "kenangan", "surat", "dari"].forEach((kunci) => {
+      ambil(kunci).textContent = data[kunci];
+    });
+
+    ambil("latar").style.backgroundImage = `url("${data.fotoLatar}")`;
+    if (data.fotoTambahan) {
+      ambil("foto-pembuka").src = data.fotoTambahan;
+      ambil("foto-pembuka").hidden = false;
+    }
+
+    data.fotoGaleri.forEach((sumber, indeks) => {
+      const img = document.createElement("img");
+      img.src = sumber;
+      img.alt = `Foto kenangan ${indeks + 1}`;
+      img.loading = "lazy";
+      ambil("galeri").append(img);
+    });
+  </script>
+</body>
+</html>
